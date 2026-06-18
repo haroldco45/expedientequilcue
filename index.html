@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expediente Quilcué — Contratos Públicos</title>
+<meta name="description" content="Información pública y verificada sobre contratos adjudicados a familiares de la senadora Aída Quilcué durante el gobierno Petro.">
+<meta property="og:title" content="Expediente Quilcué — Transparencia y Contratos Públicos">
+<meta property="og:description" content="Datos verificados del SECOP sobre contratos a familiares de Aída Quilcué. Más de $869 millones en contratación directa.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="#" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+  :root {
+    --negro: #0D0D0D;
+    --rojo: #C0392B;
+    --rojo-suave: #E74C3C;
+    --amarillo: #F39C12;
+    --gris-papel: #F2EFE9;
+    --gris-medio: #8C8C8C;
+    --gris-linea: #D5D0C8;
+    --blanco: #FAFAF8;
+    --verde-ok: #27AE60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--gris-papel);
+    color: var(--negro);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER PERIÓDICO ── */
+  .masthead {
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 0;
+    border-bottom: 4px solid var(--rojo);
+  }
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    border-bottom: 1px solid #333;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #888;
+  }
+  .masthead-top .sello {
+    background: var(--rojo);
+    color: white;
+    padding: 3px 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+  .masthead-titulo {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .masthead-titulo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: var(--blanco);
+  }
+  .masthead-titulo h1 span {
+    color: var(--rojo);
+  }
+  .expediente-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #666;
+    padding-bottom: 4px;
+    border-left: 2px solid var(--rojo);
+    padding-left: 10px;
+    line-height: 1.4;
+  }
+
+  /* ── BANNER TOTAL ── */
+  .banner-total {
+    background: var(--rojo);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .banner-total .monto {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1px;
+  }
+  .banner-total .detalle {
+    font-size: 13px;
+    opacity: 0.9;
+    max-width: 400px;
+  }
+  .banner-total .detalle strong { display: block; font-size: 15px; margin-bottom: 2px; }
+
+  /* ── CONTENIDO ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+  /* ── ALERTA CONTEXTO ── */
+  .alerta-contexto {
+    background: #FFF8E1;
+    border-left: 4px solid var(--amarillo);
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .alerta-contexto strong { color: var(--amarillo); display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SECCIÓN TÍTULO ── */
+  .seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 14px;
+  }
+  .seccion-titulo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--negro);
+  }
+  .seccion-titulo .linea {
+    flex: 1;
+    height: 1px;
+    background: var(--gris-linea);
+  }
+  .seccion-titulo .icono {
+    font-size: 18px;
+  }
+
+  /* ── TARJETAS CONTRATISTAS ── */
+  .tarjeta-familiar {
+    background: var(--blanco);
+    border: 1px solid var(--gris-linea);
+    border-top: 3px solid var(--rojo);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .tarjeta-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #fff;
+    gap: 12px;
+    flex-wrap: wrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tarjeta-header:hover { background: #FDF9F9; }
+  .familiar-info { flex: 1; }
+  .familiar-nombre {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--negro);
+  }
+  .familiar-rol {
+    font-size: 12px;
+    color: var(--gris-medio);
+    margin-top: 2px;
+  }
+  .familiar-total {
+    text-align: right;
+  }
+  .familiar-total .monto {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--rojo);
+  }
+  .familiar-total .label {
+    font-size: 10px;
+    color: var(--gris-medio);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .chevron {
+    font-size: 12px;
+    color: var(--gris-medio);
+    transition: transform 0.25s;
+  }
+  .tarjeta-body {
+    display: none;
+    border-top: 1px solid var(--gris-linea);
+    padding: 0;
+  }
+  .tarjeta-body.abierto { display: block; }
+
+  /* ── TABLA CONTRATOS ── */
+  .tabla-contratos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .tabla-contratos th {
+    background: #F7F5F0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gris-linea);
+  }
+  .tabla-contratos td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #EEE;
+    vertical-align: top;
+  }
+  .tabla-contratos tr:last-child td { border-bottom: none; }
+  .tabla-contratos tr:hover td { background: #FDF9F9; }
+  .monto-celda {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    color: var(--rojo);
+    white-space: nowrap;
+  }
+  .entidad-tag {
+    display: inline-block;
+    background: #EEF2FF;
+    color: #3730A3;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    white-space: nowrap;
+  }
+  .modalidad-tag {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── CRONOLOGÍA ── */
+  .timeline { padding: 4px 0 8px; }
+  .timeline-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F0EDE8;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-fecha {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gris-medio);
+    min-width: 80px;
+    padding-top: 2px;
+  }
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rojo);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .tl-dot.amarillo { background: var(--amarillo); }
+  .tl-dot.gris { background: var(--gris-medio); }
+  .tl-texto {
+    font-size: 13px;
+    flex: 1;
+  }
+  .tl-texto strong { color: var(--negro); }
+
+  /* ── DECLARACION QUILCUE ── */
+  .bloque-silencio {
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 20px 20px;
+    margin: 8px 0;
+    border-left: 4px solid var(--rojo);
+  }
+  .bloque-silencio .q-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--rojo);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .bloque-silencio p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #CCC;
+  }
+
+  /* ── FAKE NEWS AVISO ── */
+  .fake-news-card {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid var(--verde-ok);
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .fake-news-card .fn-titulo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--verde-ok);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* ── FUENTES ── */
+  .fuentes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .fuente-item {
+    background: var(--blanco);
+    border: 1px solid var(--gris-linea);
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .fuente-item .fn-medio {
+    font-weight: 600;
+    color: var(--negro);
+    margin-bottom: 2px;
+  }
+  .fuente-item .fn-fecha {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gris-medio);
+  }
+
+  /* ── DISCLAIMER LEGAL ── */
+  .disclaimer {
+    background: #F7F5F0;
+    border-top: 2px solid var(--gris-linea);
+    padding: 16px 24px;
+    font-size: 11.5px;
+    color: var(--gris-medio);
+    line-height: 1.6;
+    margin-top: 32px;
+  }
+  .disclaimer strong { color: var(--negro); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--negro);
+    color: #555;
+    text-align: center;
+    padding: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    border-top: 2px solid var(--rojo);
+  }
+  footer span { color: #888; }
+
+  /* ── BARRA PROGRESO CONTRATO ── */
+  .barra-wrap { margin-top: 6px; }
+  .barra-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gris-medio);
+    margin-bottom: 3px;
+  }
+  .barra {
+    height: 5px;
+    background: #EEE;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .barra-fill {
+    height: 100%;
+    background: var(--rojo);
+    border-radius: 2px;
+    transition: width 0.8s ease;
+  }
+
+  /* ── RESUMEN STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: var(--blanco);
+    border: 1px solid var(--gris-linea);
+    border-top: 3px solid var(--rojo);
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat-box .s-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 600;
+    color: var(--rojo);
+    line-height: 1;
+  }
+  .stat-box .s-label {
+    font-size: 11px;
+    color: var(--gris-medio);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 500px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stats-row .stat-box:last-child { grid-column: span 2; }
+    .tabla-contratos { font-size: 11px; }
+    .tabla-contratos th, .tabla-contratos td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span>📋 INFORMACIÓN PÚBLICA — FUENTES VERIFICADAS</span>
+    <span class="sello">SECOP · CONGRESO · PRENSA</span>
+    <span id="fecha-hoy"></span>
+  </div>
+  <div class="masthead-titulo">
+    <div>
+      <h1>EXPEDIENTE <span>QUILCUÉ</span></h1>
+    </div>
+    <div class="expediente-num">
+      Contratos familiares<br>
+      Gobierno Petro 2022–2026<br>
+      Fuente: SECOP Colombia
+    </div>
+  </div>
+</header>
+
+<!-- BANNER MONTO TOTAL -->
+<div class="banner-total">
+  <div class="monto">$869+ millones</div>
+  <div class="detalle">
+    <strong>En contratos directos a familiares de la Senadora Aída Quilcué</strong>
+    Adjudicados durante el gobierno de Gustavo Petro · Denunciados públicamente en marzo 2026
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ALERTA CONTEXTO -->
+  <div class="alerta-contexto">
+    <strong>⚠️ Contexto legal importante</strong>
+    La contratación directa por prestación de servicios <strong>es legal en Colombia</strong>. Esta información refleja denuncias públicas verificadas en el portal SECOP. A la fecha, la Fiscalía <strong>no ha abierto investigación formal</strong>. Se presentan los hechos para que el ciudadano forme su propio criterio.
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="s-num">3</div>
+      <div class="s-label">Familiares señalados</div>
+    </div>
+    <div class="stat-box">
+      <div class="s-num">$869M+</div>
+      <div class="s-label">Total contratos</div>
+    </div>
+    <div class="stat-box">
+      <div class="s-num">5+</div>
+      <div class="s-label">Entidades del Estado</div>
+    </div>
+  </div>
+
+  <!-- FAMILIARES -->
+  <div class="seccion-titulo">
+    <span class="icono">📁</span>
+    <h2>Contratos por familiar</h2>
+    <div class="linea"></div>
+    <span style="font-size:11px;color:#999;font-family:'IBM Plex Mono',monospace;">Toca para expandir</span>
+  </div>
+
+  <!-- FAMILIAR 1 -->
+  <div class="tarjeta-familiar">
+    <div class="tarjeta-header" onclick="toggleTarjeta('f1')">
+      <div class="familiar-info">
+        <div class="familiar-nombre">KAREN YISEL HERNÁNDEZ QUILCUÉ</div>
+        <div class="familiar-rol">Familiar de la senadora · Mayor contratante</div>
+        <div class="barra-wrap">
+          <div class="barra-label"><span>Participación del total</span><span>54.7%</span></div>
+          <div class="barra"><div class="barra-fill" style="width:54.7%"></div></div>
+        </div>
+      </div>
+      <div class="familiar-total">
+        <div class="monto">$475M</div>
+        <div class="label">Total contratos</div>
+      </div>
+      <span class="chevron" id="chev-f1">▼</span>
+    </div>
+    <div class="tarjeta-body" id="f1">
+      <table class="tabla-contratos">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Entidad</th>
+            <th>Monto</th>
+            <th>Modalidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ene 2026</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$61M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Ene 2026</td>
+            <td><span class="entidad-tag">Ministerio Ambiente</span></td>
+            <td class="monto-celda">$55M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Ene 2025</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$84M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Oct 2024</td>
+            <td><span class="entidad-tag">Ministerio Culturas</span></td>
+            <td class="monto-celda">$16M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Abr 2024</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$69M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Ene 2024</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$23M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Feb 2023</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$77M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Ene 2023</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$64M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Dic 2022</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$2.6M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Sep 2022</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$18M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAMILIAR 2 -->
+  <div class="tarjeta-familiar">
+    <div class="tarjeta-header" onclick="toggleTarjeta('f2')">
+      <div class="familiar-info">
+        <div class="familiar-nombre">KELLY JOHANA QUILCUÉ VIVAS</div>
+        <div class="familiar-rol">Familiar de la senadora</div>
+        <div class="barra-wrap">
+          <div class="barra-label"><span>Participación del total</span><span>30.4%</span></div>
+          <div class="barra"><div class="barra-fill" style="width:30.4%"></div></div>
+        </div>
+      </div>
+      <div class="familiar-total">
+        <div class="monto">$264M</div>
+        <div class="label">Total contratos</div>
+      </div>
+      <span class="chevron" id="chev-f2">▼</span>
+    </div>
+    <div class="tarjeta-body" id="f2">
+      <table class="tabla-contratos">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Entidad</th>
+            <th>Monto</th>
+            <th>Modalidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Abr 2025</td>
+            <td><span class="entidad-tag">Ministerio Ambiente</span></td>
+            <td class="monto-celda">$116M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Abr 2024</td>
+            <td><span class="entidad-tag">DAPRE (Presidencia)</span></td>
+            <td class="monto-celda">$78M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Nov 2023</td>
+            <td><span class="entidad-tag">DAPRE (Presidencia)</span></td>
+            <td class="monto-celda">$16M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+          <tr>
+            <td>Feb 2023</td>
+            <td><span class="entidad-tag">Unidad Víctimas</span></td>
+            <td class="monto-celda">$54M</td>
+            <td><span class="modalidad-tag">Directa</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAMILIAR 3 -->
+  <div class="tarjeta-familiar">
+    <div class="tarjeta-header" onclick="toggleTarjeta('f3')">
+      <div class="familiar-info">
+        <div class="familiar-nombre">MAYERLY ALEJANDRA LEGARDA QUILCUÉ</div>
+        <div class="familiar-rol">Hija de la senadora · Comunicadora social</div>
+        <div class="barra-wrap">
+          <div class="barra-label"><span>Participación del total</span><span>14.9%</span></div>
+          <div class="barra"><div class="barra-fill" style="width:14.9%"></div></div>
+        </div>
+      </div>
+      <div class="familiar-total">
+        <div class="monto">$130M</div>
+        <div class="label">Total contratos</div>
+      </div>
+      <span class="chevron" id="chev-f3">▼</span>
+    </div>
+    <div class="tarjeta-body" id="f3">
+      <table class="tabla-contratos">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Entidad</th>
+            <th>Monto</th>
+            <th>Objeto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ene 2026</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$77M</td>
+            <td style="font-size:11px;color:#555;">Apoyo actividades cumplimiento etapa posfallo en territorio</td>
+          </tr>
+          <tr>
+            <td>Jun–Dic 2023</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$29M</td>
+            <td style="font-size:11px;color:#555;">Servicios profesionales Oficina Asesora de Comunicaciones</td>
+          </tr>
+          <tr>
+            <td>Feb 2023</td>
+            <td><span class="entidad-tag">Unidad de Tierras</span></td>
+            <td class="monto-celda">$24M</td>
+            <td style="font-size:11px;color:#555;">Servicios profesionales (directa)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CRONOLOGÍA -->
+  <div class="seccion-titulo">
+    <span class="icono">🗓</span>
+    <h2>Cronología del escándalo</h2>
+    <div class="linea"></div>
+  </div>
+
+  <div style="background:var(--blanco);border:1px solid var(--gris-linea);">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-fecha">Sep 2022</div>
+        <div class="tl-dot"></div>
+        <div class="tl-texto"><strong>Inicio gobierno Petro.</strong> Primeros contratos a familiares de Quilcué aparecen en SECOP, apenas iniciado el cuatrienio.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Jul 2022</div>
+        <div class="tl-dot"></div>
+        <div class="tl-texto"><strong>Quilcué llega al Senado</strong> por primera vez, como primera mujer indígena en la circunscripción especial.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Feb 2026</div>
+        <div class="tl-dot amarillo"></div>
+        <div class="tl-texto"><strong>Secuestro en Cauca.</strong> Quilcué y sus escoltas son retenidos brevemente por disidencias FARC en vía entre Inzá y Totoró.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Mar 9, 2026</div>
+        <div class="tl-dot amarillo"></div>
+        <div class="tl-texto"><strong>Anuncio candidatura.</strong> Iván Cepeda la anuncia como fórmula vicepresidencial del Pacto Histórico.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Mar 25, 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-texto"><strong>Denuncia pública.</strong> Abogado Santiago Henao publica en redes los registros del SECOP. El Colombiano y otros medios verifican los datos. Quilcué <em>no responde llamadas ni mensajes.</em></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Jun 8, 2026</div>
+        <div class="tl-dot amarillo"></div>
+        <div class="tl-texto"><strong>Polémica académica.</strong> Quilcué admite en Canal Capital que no terminó el bachillerato, reabriendo debate sobre su perfil para la vicepresidencia.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Jun 17, 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-texto"><strong>Senador Jota Pe Hernández</strong> anuncia que Quilcué podría ser arrestada por desacatar orden judicial que la obliga a responder sus requerimientos. Reitera denuncia por contratos a familiares que sumarían <strong>cerca de $1.000 millones.</strong></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-fecha">Jun 21, 2026</div>
+        <div class="tl-dot gris"></div>
+        <div class="tl-texto"><strong>Segunda vuelta presidencial.</strong> Quilcué y Cepeda buscan llegar a la Casa de Nariño.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPUESTA DE QUILCUÉ -->
+  <div class="seccion-titulo">
+    <span class="icono">🔇</span>
+    <h2>Posición de la senadora</h2>
+    <div class="linea"></div>
+  </div>
+
+  <div class="bloque-silencio">
+    <div class="q-label">📞 Respuesta a medios de comunicación</div>
+    <p>Cuando El Colombiano la contactó para responder a los señalamientos sobre los contratos de sus familiares, la senadora Quilcué <strong style="color:white;">no contestó las llamadas ni los mensajes.</strong> Tampoco ha emitido un comunicado oficial explicando los contratos o descartando conflicto de interés.</p>
+  </div>
+
+  <!-- FAKE NEWS -->
+  <div class="seccion-titulo">
+    <span class="icono">✅</span>
+    <h2>Lo que es falso (verificado)</h2>
+    <div class="linea"></div>
+  </div>
+
+  <div class="fake-news-card">
+    <div class="fn-titulo">✔ VERIFICADO POR EL TIEMPO — 11 Jun 2026</div>
+    <p>Circularon en redes sociales acusaciones sobre un supuesto "<strong>Juan Quilcué</strong>", presentado como hijo de la senadora involucrado en escándalos. El Tiempo verificó mediante búsqueda inversa de imágenes que dicha persona <strong>no tiene ningún parentesco con Aída Quilcué</strong> — se trata del streamer colombiano conocido como <em>"El Chanty"</em>. La propia senadora desmintió tener un hijo varón. <strong>Hay información falsa mezclada con denuncias reales; es importante distinguirlas.</strong></p>
+  </div>
+
+  <!-- FUENTES -->
+  <div class="seccion-titulo">
+    <span class="icono">📰</span>
+    <h2>Fuentes verificadas</h2>
+    <div class="linea"></div>
+  </div>
+
+  <div class="fuentes-grid">
+    <div class="fuente-item">
+      <div class="fn-medio">El Colombiano</div>
+      <div class="fn-fecha">25 Mar 2026</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">Verificación directa en SECOP de contratos</div>
+    </div>
+    <div class="fuente-item">
+      <div class="fn-medio">Infobae Colombia</div>
+      <div class="fn-fecha">26 Mar 2026</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">Denuncia Santiago Henao + cifras detalladas</div>
+    </div>
+    <div class="fuente-item">
+      <div class="fn-medio">La Lengua Caribe</div>
+      <div class="fn-fecha">27 Mar 2026</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">Contexto legal contratación directa</div>
+    </div>
+    <div class="fuente-item">
+      <div class="fn-medio">Infobae Colombia</div>
+      <div class="fn-fecha">17 Jun 2026</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">Denuncia Sen. Jota Pe Hernández</div>
+    </div>
+    <div class="fuente-item">
+      <div class="fn-medio">El Tiempo — #ElFiltro</div>
+      <div class="fn-fecha">11 Jun 2026</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">Verificación noticias falsas "Juan Quilcué"</div>
+    </div>
+    <div class="fuente-item">
+      <div class="fn-medio">SECOP Colombia</div>
+      <div class="fn-fecha">Portal público</div>
+      <div style="font-size:11px;color:#555;margin-top:3px;">secop.gov.co — fuente primaria de contratos</div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>Nota sobre el contenido:</strong> Esta aplicación compila información de dominio público tomada de medios verificados (El Colombiano, Infobae, El Tiempo, La Silla Vacía) y del portal estatal SECOP. <strong>No se ha probado judicialmente ningún delito.</strong> La contratación directa por prestación de servicios es legal en Colombia. Esta información se presenta para ejercer el derecho ciudadano a la transparencia en el uso de recursos públicos. A la fecha de publicación, la Fiscalía General de la Nación no ha abierto investigación penal formal por estos hechos.
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</span><br>
+  <span style="color:#444;">Información de dominio público · Fuentes verificadas · Colombia 2026</span>
+</footer>
+
+<script>
+  // Fecha
+  const opciones = { weekday:'long', year:'numeric', month:'long', day:'numeric', timeZone:'America/Bogota' };
+  document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-CO', opciones);
+
+  // Toggle tarjetas
+  function toggleTarjeta(id) {
+    const body = document.getElementById(id);
+    const chev = document.getElementById('chev-' + id);
+    const abierto = body.classList.contains('abierto');
+    body.classList.toggle('abierto', !abierto);
+    chev.style.transform = abierto ? '' : 'rotate(180deg)';
+  }
+
+  // Animar barras al cargar
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.barra-fill').forEach(b => {
+      const w = b.style.width;
+      b.style.width = '0';
+      setTimeout(() => b.style.width = w, 300);
+    });
+  });
+</script>
+</body>
+</html>
